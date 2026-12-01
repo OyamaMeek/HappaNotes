@@ -12,6 +12,6 @@
   - `C/Notion.md`、`C++/Notion.md`、`Python/Notion.md`、`Html/Notion.md`
   - `C/references/notion/`、`C++/references/notion/`、`Python/references/notion/`
 
-- **Git 提交** 待提交
+- **Git 提交** `ec53968 docs: import Notion programming notes`
 
 ---

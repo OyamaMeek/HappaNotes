@@ -65,6 +65,6 @@
   - `C/README.md`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
 
-- **Git 提交** 待提交
+- **Git 提交** `6cf2eca docs(c): consolidate notes in README`
 
 ---

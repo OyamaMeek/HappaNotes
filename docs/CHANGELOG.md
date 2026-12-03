@@ -48,6 +48,6 @@
   - `C/references/261204/` 下的 8 张 JPEG
   - `memory/` 下的项目记录
 
-- **Git 提交** 待提交
+- **Git 提交** `efbf9bb docs(c): organize December 4 review notes`
 
 ---

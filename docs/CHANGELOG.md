@@ -51,3 +51,20 @@
 - **Git 提交** `efbf9bb docs(c): organize December 4 review notes`
 
 ---
+
+## [2026-12-04 07:56] 合并 C 语言笔记到 README
+
+- **需求/问题描述**
+  > 将 `C/Notion.md` 和 `C/261204.md` 的全部内容合并到 `C/README.md`。
+
+- **实际实现的功能与改动**
+  - 合并两份笔记全文，调整标题层级并添加目录。复习笔记通过篇内链接跳转到较早的 Notion 课堂笔记。
+  - 对照两份笔记核对正文，确认 111 个代码块一致，检查 36 个原图资源和 6 处篇内链接。
+
+- **涉及文件**
+  - `C/README.md`
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+
+- **Git 提交** 待提交
+
+---

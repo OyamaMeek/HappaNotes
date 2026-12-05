@@ -100,6 +100,6 @@
 - **涉及文件**
   - `docs/CHANGELOG.md`
 
-- **Git 提交** 待提交
+- **Git 提交** `4a852f5 docs(c): record Notion notes sync`
 
 ---

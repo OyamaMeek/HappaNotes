@@ -84,6 +84,6 @@
   - `C/references/261205/` 下的 9 张 JPEG
   - `memory/` 下的项目记录
 
-- **Git 提交** 待提交
+- **Git 提交** `7c66bba docs(c): organize December 5 class notes`
 
 ---

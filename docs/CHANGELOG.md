@@ -118,6 +118,6 @@
   - `English/261205.md`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
 
-- **Git 提交** 待提交
+- **Git 提交** `083540b docs(english): organize December 5 reading notes`
 
 ---

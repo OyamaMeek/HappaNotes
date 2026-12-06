@@ -103,3 +103,21 @@
 - **Git 提交** `4a852f5 docs(c): record Notion notes sync`
 
 ---
+
+## [2026-12-06 13:12] 整理 12 月 5 日英语阅读笔记
+
+- **需求/问题描述**
+  > 将 261205 的英语笔记整理为 Markdown 并同步到 Notion。
+
+- **实际实现的功能与改动**
+  - 根据 7 张课堂照片整理主旨、标题、推断、观点态度和词句猜义共 5 道例题，补充参考答案依据和 36 个态度词的释义。
+  - 同步至 Notion 的 [Note](https://app.notion.com/39a867d026d98085bf78daf357a53c5a) → `English` → `261205`。原图留在本地，笔记保留文件名与可见课件页码。
+  - 逐张校对资料，核对 7 个原图文件名、5 个参考答案和 36 个词条。回读 Notion，确认正文与 Markdown 一致，其他区块内容与更新前一致。
+
+- **涉及文件**
+  - `English/261205.md`
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+
+- **Git 提交** 待提交
+
+---

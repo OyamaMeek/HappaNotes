@@ -34,4 +34,4 @@
 - [x] 更新本地 `Html/Notion.md`，新增 `261130` 与 `261207` 两节正文、索引行、3 道自测题与答案、2 条练习项及材料来源。
 - [x] 同步更新到 Notion 的 `Note` → `Html` 并回读核对，确认新增章节尾部、自测题、来源说明及其他栏目完好。
 - [x] 校验新增 2 段 HTML、3 段 CSS 与 2 段 JavaScript 语法及 `git diff --check`。
-- [x] 追加 `docs/CHANGELOG.md`，准备提交并推送。
+- [x] 追加 `docs/CHANGELOG.md` 并提交（`8cba175`），同步推送到远端。

@@ -2,7 +2,7 @@
 
 [Notion 原页](https://app.notion.com/p/39a867d026d98085bf78daf357a53c5a?pvs=204)
 
-依据本地 `WebDesignCourse` 课程讲义、课堂练习与菊展作业整理。六次课对应目录日期；“补充”用于说明现代写法和实践知识。代码块标注“片段”的内容放入相应 HTML 文档或 CSS 文件；完整页面可以单独保存为 `.html`。
+依据本地 `WebDesignCourse` 课程讲义、课堂练习、菊展作业与登录注册作业整理。各节日期对应课程目录或提交记录；“补充”用于说明现代写法和实践知识。代码块标注“片段”的内容放入相应 HTML 文档或 CSS 文件；完整页面可以单独保存为 `.html`。
 
 ## 课程索引
 
@@ -14,6 +14,8 @@
 | 261109 | 表格、合并单元格与表单 | `character0/261109`；`character6`、`character7` |
 | 261116 | CSS 引用、选择器、继承、列表和链接样式 | `character0/261116`；`character8/section1/subsection2` |
 | 261123 | 盒模型、背景、文档流、浮动、定位与 Flex 布局 | `character0/261123` |
+| 261130 | 盒模型重置与后台两栏布局实践复盘 | `character8/section7`（含 261207 续写） |
+| 261207 | 登录与注册双页面：背景居中、表单布局、原生校验与事件 | `assignments/261207` |
 
 ## 261012 · 网页基础、文字与段落
 
@@ -652,6 +654,280 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </html>
 ```
 
+## 261130 · 盒模型与后台布局实践复盘
+
+本节依据 `character8/section7/index.html` 及 `character8/section7/subsection/`（11 月 30 日创建、12 月 7 日课堂续写）整理，聚焦上手复现盒模型与后台两栏布局时最容易踩坑的结构和样式问题。
+
+### 1. 全局重置与文档结构放置
+
+- 通配符重置 `* { margin: 0; padding: 0; }` 常用于清除浏览器默认边距；在多栏和定宽布局中，建议同时加上 `box-sizing: border-box;`，让宽度包含 `padding` 和 `border`。
+- `padding: 20px 0 0 2px;` 为四值缩写，依次对应上、右、下、左。
+- <b>检查点</b>：`character8/section7/index.html` 中把 `<p>这是一个段落</p>` 写在了 `<head>` 内，而 `character8/section7/subsection/index.html` 把 `<link rel="stylesheet" href="css.css">` 写在了 `<head>` 之前。`<link>`、`<meta>`、`<style>` 属于文档元数据，应放在 `<head>` 中；可见内容应放在 `<body>` 中。
+
+### 2. HTML 结构与 CSS 选择器对应关系
+
+样式写了却没生效，常见原因是 HTML 缺少对应的类名或嵌套层级与选择器不匹配：
+
+- `subsection/index.html` 中的 `<header>` 未添加 `class="demo-header"`，导致 CSS 里的 `.demo-header` 和 `.demo-header nav` 都不会命中。
+- `subsection/index.html` 把菜单直接放在 `.demo-body` 下，没有单独的 `.demo-sidebar` 包裹层，同时把 `.demo-main` 放在了 `.demo-body` 外面；因此 `.demo-sidebar` 相关规则未生效，侧边栏和主内容区也不在同一父容器里。
+- 群组选择器 `.demo-sidebar, .demo-main` 会把公共属性一并作用到两者。如果 `.demo-main` 后续只覆盖了 `width` 和 `padding`，仍会保留该组中设置的 `background` 与 `border-right`。
+
+### 3. `inline-block` 百分比两栏为什么会折行
+
+课堂练习中给 `.demo-sidebar` 和 `.demo-main` 设置了 `display: inline-block`，宽度分别为 `26%` 与 `74%`。这种写法在浏览器里通常会发生折行或错位，原因有三点：
+
+1. <b>盒模型超出 100%</b>：默认 `content-box` 下，`26% + 74%` 之外还会叠加左右的 `padding` 和 `border-right`，总宽度大于父容器宽度。
+2. <b>行内空白占宽</b>：`inline-block` 按行内方式排版，HTML 标签之间的换行和缩进会渲染成一个空白字符宽度，使 `26% + 74% + 空白` 超过 `100%`。
+3. <b>基线对齐错位</b>：`inline-block` 默认 `vertical-align: baseline`，左右两栏文字行数不同时顶部无法对齐，需要显式设置 `vertical-align: top`。
+
+<b>补充</b>：构建顶栏 + 侧边栏 + 主内容区 + 底栏的后台结构，用 `display: flex` 搭配 `box-sizing: border-box` 更稳定，既没有行内空白间隙，也不需要清除浮动。
+
+### 4. 单位、固定高度与不完整声明
+
+| 课堂源码写法 | 实际表现 | 修正方式 |
+| --- | --- | --- |
+| `.demo-main h4 { margin-bottom: 6rem; }` | 按默认根字号 16px 计算约为 96px，下方出现大段空白 | 改为 `margin-bottom: 6px;` |
+| `.demo-main p { height: 32px; line-height: 1.5; }` | 文字在窄容器里折行时会超出 32px 固定高度 | 去掉固定 `height`，使用 `margin-bottom` 控制段距 |
+| `.demo-body { max-height: 200px; }` | 内容多于 200px 时会溢出父容器 | 去掉硬编码 `max-height`，或改用 `min-height` |
+| 行内样式 `margin-top:` 缺少值 | 该条声明语法无效，被浏览器直接忽略 | 补全合法数值（如 `margin-top: 8px;`）并移入外部样式表 |
+| `.demo-header nav { float: right; }` | 浮动脱离正常流，高度与垂直居中不好控制 | 给 `.demo-header` 使用 `display: flex; justify-content: space-between; align-items: center;` |
+
+### 5. 修正后的后台布局骨架（片段）
+
+```html
+<header class="demo-header">
+  <span>后台管理系统</span>
+  <nav aria-label="顶部导航">
+    <a href="#home">首页</a>
+    <a href="#users">用户</a>
+    <a href="#settings">设置</a>
+  </nav>
+</header>
+<div class="demo-body">
+  <aside class="demo-sidebar">
+    <p>菜单</p>
+    <ul>
+      <li>首页</li>
+      <li>用户</li>
+      <li>设置</li>
+    </ul>
+  </aside>
+  <main class="demo-main">
+    <h4>欢迎页</h4>
+    <p>这里是内容区域，用于放置数据统计与表格。</p>
+  </main>
+</div>
+<footer class="demo-footer">
+  <p>&copy; 2026 后台管理系统</p>
+</footer>
+```
+
+```css
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.demo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #1e293b;
+  color: #ffffff;
+}
+.demo-body { display: flex; min-height: 240px; }
+.demo-sidebar { width: 26%; min-width: 160px; padding: 12px; background: #f8fafc; border-right: 1px solid #e2e8f0; }
+.demo-main { flex: 1; min-width: 0; padding: 12px 14px; color: #334155; }
+.demo-main h4 { font-size: 0.9rem; margin-bottom: 6px; color: #0f172a; }
+.demo-main p { font-size: 0.75rem; line-height: 1.5; margin-bottom: 8px; }
+```
+
+## 261207 · 登录与注册页面综合实践
+
+本节依据 `assignments/261207` 的用户登录页（`index.html`、`css/login.css`）与新用户注册页（`register.html`、`css/register.css`）整理，涵盖多文件资源路径、全屏背景居中、两种表单布局方案、原生表单约束校验以及基础 DOM 事件交互。
+
+### 1. 多文件目录结构与 CSS 中的相对路径
+
+作业目录将 HTML、样式表和图片拆分管理：
+
+- 页面文件：`assignments/261207/index.html`、`register.html`，通过 `<a href="register.html">` 与 `<a href="index.html">` 实现双页面互跳。
+- 样式文件：`assignments/261207/css/login.css`、`css/register.css`。
+- 图片资源：`assignments/261207/reference/bg.jpg`、`ma.jpg`、`zhuce.jpeg`。
+
+<b>关键区别</b>：HTML 标签里的路径（如 `register.html` 中的 `<img src="reference/ma.jpg">`）以当前 HTML 文件所在目录为基准；CSS 文件里的 `url(...)`（如 `css/login.css` 中的 `url("../reference/bg.jpg")`）以 <b>CSS 文件自身所在目录</b>为基准，因此需要先通过 `../` 回到上一级目录，再进入 `reference/`。
+
+### 2. 整页居中、全屏背景图与毛玻璃卡片
+
+```css
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: #b7d7f0 url("../reference/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+.login-box {
+  width: 440px;
+  max-width: 100%;
+  background-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 8px 24px rgba(34, 66, 98, 0.12);
+}
+```
+
+- `min-height: 100vh` 搭配 `display: flex; justify-content: center; align-items: center;` 可以让卡片在视口内水平垂直居中；相比写死 `height: 100vh`，窗口变矮时内容仍可滚动而不被裁切。
+- `background` 同时指定兜底底色 `#b7d7f0` 和图片，图片加载前或失败时文字仍有对比度；`background-size: cover` 保持图片比例铺满容器。
+- 卡片使用 `width: 440px; max-width: 100%;` 兼顾桌面参考宽度与窄屏不溢出。
+- <b>补充</b>：使用 `backdrop-filter: blur()` 制作半透明毛玻璃背景时，应检查文字与背景图在亮暗区域的对比度，必要时提高白色半透明层不透明度。
+
+### 3. 两种表单布局与窄屏收拢
+
+| 页面 | 布局方式 | 关键 CSS 与特点 |
+| --- | --- | --- |
+| 登录页 `index.html` | Flex 表单行 | `.form-row` 设为 `display: flex; align-items: center;`，`label` 设固定宽度和 `flex-shrink: 0` 防止文字被挤压，`input` 设 `flex: 1` 填满剩余宽度；选项行 `.form-options` 用 `justify-content: space-between` 左右排布 |
+| 注册页 `register.html` | 三栏卡片 + 表格对齐表单 | `.register-card` 用 Flex 分为左侧标题 `aside.rg-left`、中间表单 `section.rg-center`（`flex: 1`）和右侧登录引导 `aside.rg-right`；表内使用 `border-collapse: separate; border-spacing: 0 12px;` 控制表单行距 |
+
+- 窄屏响应：注册页通过 `@media (max-width: 760px)` 把 `.register-card` 切为 `flex-direction: column; align-items: center;`，同时放宽左右栏宽度并缩小输入框宽度。
+- <b>补充</b>：除表格对齐外，多字段表单也可以直接用 CSS Grid（如 `grid-template-columns: 86px 1fr`）实现标签右对齐、输入框自适应的效果，HTML 语义更简洁。
+
+### 4. 表单控件、原生校验属性与焦点无障碍
+
+- <b>按钮类型区分</b>：表单内普通交互按钮（如“忘记密码?”）必须写 `type="button"`，因为 `<button>` 在表单内默认 `type="submit"`，省略类型会导致点击时误触发表单提交。
+- <b>原生约束与提示</b>：
+  - `required` 限制必填，`maxlength="6"` 限制输入长度。
+  - `type="email"` 校验邮箱格式，`type="date"` 调用日期选择器。
+  - `type="tel"` 搭配 `pattern="1[3-9]\d{9}"` 与 `title="请输入有效的11位中国大陆手机号"`，在提交前进行正则匹配并在失败时提示格式要求。
+  - `autocomplete`（`username`、`current-password`、`new-password`、`email`、`name`、`tel`）协助浏览器与密码管理器准确填充字段。
+- <b>单选、复选与状态反馈</b>：
+  - 性别单选框共用 `name="gender"`，设置 `value="male"` / `value="female"` 和默认 `checked`，可用 `accent-color` 调整控件强调色。
+  - 提示区使用 `<p id="loginMessage" class="form-message" aria-live="polite"></p>`，配合 `min-height: 20px` 预留空间，避免出现提示语时表单高度突然跳动。
+- <b>焦点样式</b>：作业样式中对输入框设置了 `outline: none`，同时在 `:focus` 下补充了高对比度 `border-color` 和 `box-shadow` 焦点环。去掉默认 `outline` 时务必保留清晰可见的替代焦点态，确保键盘用户能够辨认当前焦点位置。
+
+### 5. 客户端提交拦截与基础 JavaScript 校验
+
+```js
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+
+loginForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+  if (!username || !password) {
+    loginMessage.textContent = "请输入完整的用户名和密码。";
+    loginMessage.className = "form-message error";
+    return;
+  }
+  loginMessage.textContent = "欢迎回来，" + username + "！登录成功。";
+  loginMessage.className = "form-message success";
+});
+```
+
+- `event.preventDefault()` 阻止表单默认提交跳转，使静态页面可以在当前页展示校验结果。
+- `.value.trim()` 用于去掉用户输入的首尾空格，避免纯空格绕过非空判断。
+- 写入反馈信息时使用 `textContent` 保存纯文本，不把用户输入拼接到 `innerHTML`，可避免脚本注入（XSS）风险。
+- <b>补充（安全边界）</b>：静态作业中将验证码固定比对 `'5374'`、在前端直接提示登录或注册成功，仅用于练习 DOM 事件与交互状态。实际系统中，验证码生成与校验、账号认证及密码哈希都必须在服务端完成，前端校验仅用于提升输入体验。
+
+### 6. 可独立运行的最小登录与校验练习页
+
+下面给出不依赖外部图片文件的单文件练习页，保存为 `.html` 后即可在浏览器中直接体验居中卡片、Flex 表单行、焦点态和提交拦截：
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录表单练习</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #c9e4f6, #e8f1fa);
+      color: #243447;
+    }
+    .login-box {
+      width: 420px;
+      max-width: 100%;
+      padding: 28px 36px;
+      border: 1px solid rgba(78, 102, 126, 0.35);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 8px 24px rgba(34, 66, 98, 0.12);
+    }
+    .login-title { text-align: center; font-size: 20px; margin-bottom: 20px; }
+    .form-row { display: flex; align-items: center; margin-bottom: 16px; }
+    .form-row label { width: 64px; flex-shrink: 0; text-align: right; margin-right: 10px; }
+    .form-row input {
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid #8fa4b8;
+      border-radius: 4px;
+    }
+    .form-row input:focus {
+      outline: 2px solid #2b6cb0;
+      outline-offset: 1px;
+    }
+    .form-actions { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
+    .form-actions button { padding: 8px 20px; cursor: pointer; }
+    .form-message { min-height: 20px; margin-top: 12px; text-align: center; font-size: 13px; }
+    .form-message.error { color: #c62828; }
+    .form-message.success { color: #1b6e35; }
+    .form-message.info { color: #1f568d; }
+  </style>
+</head>
+<body>
+  <main class="login-box">
+    <h1 class="login-title">用户登录</h1>
+    <form id="loginForm" action="#" method="post">
+      <div class="form-row">
+        <label for="username">姓名：</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+      </div>
+      <div class="form-row">
+        <label for="password">密码：</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit">登录</button>
+        <button type="button" id="forgotBtn">忘记密码</button>
+      </div>
+      <p id="loginMessage" class="form-message" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const forgotBtn = document.getElementById("forgotBtn");
+    const loginMessage = document.getElementById("loginMessage");
+
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      if (!username || !password) {
+        loginMessage.textContent = "请输入完整的用户名和密码。";
+        loginMessage.className = "form-message error";
+        return;
+      }
+      loginMessage.textContent = "欢迎回来，" + username + "！";
+      loginMessage.className = "form-message success";
+    });
+
+    forgotBtn.addEventListener("click", function () {
+      loginMessage.textContent = "请通过注册邮箱重置密码。";
+      loginMessage.className = "form-message info";
+    });
+  </script>
+</body>
+</html>
+```
+
 ## 复习自测与常见问题
 
 ### 1. 先独立回答，再展开核对
@@ -666,6 +942,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 8. `.card p` 与 `.card > p` 有什么区别？
 9. 200px 内容宽、左右 padding 各20px、border 各2px，content-box 的边框外沿宽是多少？
 10. absolute 徽标如何相对卡片定位？
+11. 两个 `inline-block` 元素分别设 `width: 26%` 和 `74%`，为什么仍可能发生折行？
+12. `css/login.css` 中引用 `assignments/261207/reference/bg.jpg`，`url()` 路径为什么写成 `../reference/bg.jpg`？
+13. 表单里的“忘记密码”按钮为什么应写 `type="button"`？前端 JavaScript 校验能替代服务端校验吗？
 
 ### 参考答案
 
@@ -679,6 +958,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 8. 前者选择任意层级的后代 p，后者仅选择直接子元素 p。
 9. 244px；加上左右各10px margin 的算术合计为264px。
 10. 卡片设 `position: relative`，徽标设 `position: absolute` 并指定偏移。
+11. 默认 `content-box` 下 `padding` 和 `border` 会使总宽超过 100%，且 HTML 标签之间的换行空白也会占宽；多栏布局建议使用 `box-sizing: border-box` 搭配 Flex。
+12. CSS 中的相对路径以 CSS 文件所在目录（`css/`）为基准，需要先用 `../` 返回上一级再进入 `reference/`。
+13. 表单内 `<button>` 默认 `type="submit"`，不写 `type="button"` 会误触发提交；前端校验容易被绕过，只能提升输入体验，真实业务必须在服务端再次校验。
 
 ### 2. 调试顺序
 
@@ -697,16 +979,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 - [ ] 提交学习计划表单，观察重复 name 和未勾选项。
 - [ ] 计算两种盒模型宽度，再用浏览器计算样式核对。
 - [ ] 练习用 Tab 移动焦点，缩窄窗口检查布局。
+- [ ] 修复 `character8/section7/subsection` 的 `<link>` 位置、类名匹配与两栏 Flex 布局。
+- [ ] 对比登录页 Flex 表单行与注册页三栏响应式卡片，检查空格输入、手机号格式与键盘焦点态。
 
 ## 材料来源与补充阅读
 
-- 主要材料：本地 `/Users/oyamahappa/Documents/GitHub/labs/WebDesignCourse`。读取六次课共7份讲义/综合课件，以及文字、列表、链接、表格、表单、CSS 练习和菊展作业。
-- 日期编号沿用课程目录；目录包含的空白页面不作为教学示例。
+- 主要材料：本地 `/Users/oyamahappa/Documents/GitHub/labs/WebDesignCourse`。读取 `261012` 至 `261123` 六次课共 7 份讲义/综合课件，文字、列表、链接、表格、表单、CSS 练习与菊展作业，以及 `261130`、`261207` 新增的 `character8/section7` 课堂布局实践与 `assignments/261207` 登录注册双页面作业。
+- 日期编号沿用课程目录或提交记录；目录中包含的空白页面（如 `assignments/261207/login/` 下的空文件）不作为教学示例。
 - 笔记保留课程知识范围，代码采用清楚的现代写法；课堂源文件保持原样。
 - [MDN：HTML 元素参考](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)
 - [MDN：链接与路径](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links)
 - [MDN：表单提交](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form)
+- [MDN：客户端表单校验](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation)
 - [MDN：选择器权重](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity)
 - [MDN：盒模型](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model)
+- [MDN：backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter)
 
-验证范围：核对课程源码与官方资料，检查示例 HTML/CSS 语法、标识符、锚点和相对路径；未执行浏览器交互或视觉检查，也未验证后端提交。
+验证范围：核对课程源码与官方资料，检查示例 HTML/CSS/JavaScript 语法、标识符、锚点和相对路径；未执行浏览器交互或视觉检查，也未验证后端提交。

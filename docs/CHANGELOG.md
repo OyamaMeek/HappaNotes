@@ -138,6 +138,6 @@
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交** 待提交
+- **Git 提交** `08cd495 docs(html): add login and registration practice guide`
 
 ---

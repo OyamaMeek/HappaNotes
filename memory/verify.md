@@ -18,3 +18,10 @@
 
 - 逐张核对 7 张照片的可读主题、例题和标记，区分课堂资料与补充解释。
 - 核对 Markdown 的原图文件名和 Notion 的归档位置，回读正文并检查内容及表格。
+
+## HTML 笔记更新（261130、261207）
+
+- 核对新增知识点与问题清单均严格对应 `WebDesignCourse` 中的 `character8/section7` 与 `assignments/261207` 实际源码。
+- 校验笔记中新增的完整 HTML 示例结构合法、CSS 规则完整、JavaScript 语法无错。
+- 回读 Notion `Note` 页面确认 `Html` 栏目的新增章节、自测题与来源说明完整，且其他栏目未被破坏。
+- 提交前执行 `git diff --check`，仅暂存本次任务涉及的文件。

@@ -121,3 +121,22 @@
 - **Git 提交** `083540b docs(english): organize December 5 reading notes`
 
 ---
+
+## [2026-12-07 23:06] 更新 HTML 课程笔记（261130、261207）
+
+- **需求/问题描述**
+  > 更新 HTML 笔记。
+
+- **实际实现的功能与改动**
+  - 根据 `WebDesignCourse` 仓库在 `261123` 之后的新增提交（`character8/section7` 与 `assignments/261207`），更新 `Html/Notion.md` 的导语与课程索引，新增 `261130 · 盒模型与后台布局实践复盘` 与 `261207 · 登录与注册页面综合实践` 两节正文，补充 3 道复习自测题与答案、2 条练习建议及材料来源。
+  - 同步上述更新到 Notion 的 [Note](https://app.notion.com/39a867d026d98085bf78daf357a53c5a) → `Html` 栏目。
+  - 验证：检查新增 2 段 HTML 标签闭合、3 段 CSS 规则括号平衡、2 段 JavaScript 经 Node 语法解析通过；回读 Notion 确认写入成功且其他栏目完好（`Note` 页面中部受 Notion 接口截断限制，`261207` 后半段、自测题与来源均已直接回读核对，导语与课程索引经精确匹配无警告更新）；`git diff --check` 通过。未执行浏览器交互与视觉检查。
+
+- **涉及文件**
+  - `Html/Notion.md` (+290 / -4)
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交** 待提交
+
+---

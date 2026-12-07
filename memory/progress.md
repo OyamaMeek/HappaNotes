@@ -35,3 +35,10 @@
 - [x] 同步更新到 Notion 的 `Note` → `Html` 并回读核对，确认新增章节尾部、自测题、来源说明及其他栏目完好。
 - [x] 校验新增 2 段 HTML、3 段 CSS 与 2 段 JavaScript 语法及 `git diff --check`。
 - [x] 追加 `docs/CHANGELOG.md` 并提交（`8cba175`），同步推送到远端。
+
+## 登录与注册页面从零练习
+
+- [x] 核对截图、课程作业目录和 Notion 的 `Html` 折叠区。
+- [x] 编写 `Html/261208.md`，加入 HTML 索引，核对字段、选择器和素材路径。
+- [x] 写入 Notion `Note` → `Html`，回读确认正文、6 个代码块、自查清单和放置位置。
+- [x] 追加开发记录。

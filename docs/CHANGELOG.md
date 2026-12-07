@@ -140,3 +140,22 @@
 - **Git 提交** `8cba175 docs(html): update notes for 261130 and 261207`
 
 ---
+
+## [2026-12-08 00:16] 登录与注册页面从零练习笔记
+
+- **需求/问题描述**
+  > 整理独立完成登录与注册页面作业所需的知识，先写成 Markdown，再放入 Notion 的 HTML 笔记。
+
+- **实际实现的功能与改动**
+  - 用逐步练习讲解页面互跳、表单控件、原生校验、背景与卡片布局，补充自测答案和压缩提交清单。
+  - 将笔记加入本地 HTML 课程索引，并同步至 Notion 的 [Note](https://app.notion.com/39a867d026d98085bf78daf357a53c5a) → `Html`，放在登录与注册页面综合实践之后。
+  - 核对字段关联、单选分组、CSS 片段结构和课程素材路径。回读 Notion，确认正文、6 个代码块和清单与 Markdown 一致。`git diff --check` 通过。
+
+- **涉及文件**
+  - `Html/261208.md`、`Html/Notion.md`
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交** 待提交
+
+---

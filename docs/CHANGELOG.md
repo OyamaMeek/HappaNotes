@@ -119,6 +119,6 @@
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交** 待提交
+- **Git 提交** `028853b docs(html): update notes for 261130 and 261207`
 
 ---

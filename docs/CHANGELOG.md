@@ -176,6 +176,6 @@
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：未提交
+- **Git 提交**：`57df522 docs(c): add checklist for untaught exam chapters`
 
 ---

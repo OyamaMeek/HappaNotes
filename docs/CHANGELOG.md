@@ -214,6 +214,6 @@
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：未提交，等待用户确认
+- **Git 提交**：`027d1db docs(c): add iPad PDF of the untaught chapter checklist`
 
 ---

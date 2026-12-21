@@ -307,6 +307,6 @@
   - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`4253496 docs(python): add final practice exam with solutions at the end`
 
 ---

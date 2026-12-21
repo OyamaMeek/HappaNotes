@@ -328,3 +328,21 @@
 - **Git 提交**：`176875e docs(python): pair exam questions with solutions on reverse pages`
 
 ---
+
+## [2026-12-21 13:53] Python 期末模拟卷 iPad 横屏版
+
+- **需求/问题描述**
+  > 将试卷排成适合 iPad 阅读的 4:3 横屏版，题目与对应解析交替出现。
+
+- **实际实现的功能与改动**
+  - 将 60 题分为 14 组。每段程序与选项并排显示，解析页列出完整程序，页底提供跳转。保留 A4 打印版。
+  - 检查 28 页渲染及 1024 × 768 页面尺寸，核对 160 个选项、60 条解析、28 个书签和 56 个链接目标，运行 7 段程序。
+
+- **涉及文件**
+  - `Python/期末模拟卷-iPad.pdf`、`Python/期末模拟卷.md`
+  - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

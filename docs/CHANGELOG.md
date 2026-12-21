@@ -292,3 +292,21 @@
 - **Git 提交**：`ecaebfe docs(python): prioritize lecture topics and marked mistakes`
 
 ---
+
+## [2026-12-21 13:28] Python 期末模拟卷
+
+- **需求/问题描述**
+  > 根据老师点名的考点和个人错题出一套模拟卷，答案与解析集中在卷末。
+
+- **实际实现的功能与改动**
+  - 编写 60 题、100 分的模拟卷，覆盖集合去重、切片、流程控制与冒泡排序等，PDF 第 1–6 页为试题，第 7–10 页为答案与解析。
+  - 运行 7 段程序，核对 8 个空、分值和答案。逐页检查 A4 渲染结果，回读 PDF 对照 60 道题、160 个选项和 60 条解析。
+
+- **涉及文件**
+  - `Python/期末模拟卷.md`、`Python/期末模拟卷.pdf`
+  - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

@@ -274,3 +274,21 @@
 - **Git 提交**：`e95b075 docs(python): incorporate December 21 exam review`
 
 ---
+
+## [2026-12-21 11:52] 按课堂重点和个人改答整理 Python 复习笔记
+
+- **需求/问题描述**
+  > 对照两份手写复习资料和两次录音，优先复习老师提到的考点与个人错题。
+
+- **实际实现的功能与改动**
+  - 核对两份 PDF 共 188 页中的 17 页手写标记。卷二判断 21 计入改答，第 20 题单列复查。补充录音时间、蓝本练习页码和两道集合变式。
+  - 验证集合去重、成员判断和切片异常，运行 6 段示例、3 个原有变式及 6 个题库程序，检查 Markdown 表格和链接。
+
+- **涉及文件**
+  - `Python/261214.md`
+  - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`、`memory/gotchas.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

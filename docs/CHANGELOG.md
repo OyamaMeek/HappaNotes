@@ -325,6 +325,6 @@
   - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`176875e docs(python): pair exam questions with solutions on reverse pages`
 
 ---

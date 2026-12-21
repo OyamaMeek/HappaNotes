@@ -343,6 +343,6 @@
   - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`0a8b7fb docs(python): add 4:3 iPad practice exam with linked solutions`
 
 ---

@@ -271,6 +271,6 @@
   - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`e95b075 docs(python): incorporate December 21 exam review`
 
 ---

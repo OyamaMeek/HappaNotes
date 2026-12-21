@@ -310,3 +310,21 @@
 - **Git 提交**：`4253496 docs(python): add final practice exam with solutions at the end`
 
 ---
+
+## [2026-12-21 13:49] 调整 Python 期末模拟卷双面排版
+
+- **需求/问题描述**
+  > 每张纸正面放题目，背面放本页的答案与解析。
+
+- **实际实现的功能与改动**
+  - PDF 共 6 张 A4 纸、12 页，设置长边翻页。Markdown 在每组题目后折叠解析。
+  - 比对原卷 60 道题、160 个选项和 60 条解析，运行 7 段程序。核对页面配对、书签和双面打印设置，逐页检查渲染结果。
+
+- **涉及文件**
+  - `Python/期末模拟卷.md`、`Python/期末模拟卷.pdf`
+  - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

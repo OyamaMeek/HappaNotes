@@ -379,6 +379,6 @@
   - `Python/261214.md`、Notion 的 Python 期末复习汇总及本地蓝本合并版
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`96badf9 docs(python): merge both review lessons by topic`
 
 ---

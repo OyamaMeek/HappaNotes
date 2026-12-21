@@ -362,6 +362,6 @@
   - `Python/references/261221/期末复习汇总261214.pdf`（仅本地，含手写作答）
   - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`bb45886 docs(python): record Notion review and annotated PDF update`
 
 ---

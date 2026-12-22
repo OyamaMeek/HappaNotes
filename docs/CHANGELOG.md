@@ -382,3 +382,20 @@
 - **Git 提交**：`96badf9 docs(python): merge both review lessons by topic`
 
 ---
+
+## [2026-12-22 23:42] 在 Notion 的 Html 栏目开头整理 12 月 22 日笔记
+
+- **需求/问题描述**
+  > 将提供的 HTML 与 CSS 学习笔记放在 Html 栏目最前面。
+
+- **实际实现的功能与改动**
+  - 在课程说明前新增日期折叠标题，按主题整理 11 个问题和复习速查表，本地引用保留文件路径和行号。
+  - 回读核对 33 个代码与计算示例以及 26 张表格，确认其余正文与写入前一致。
+
+- **涉及文件**
+  - Notion 的 Note → Html
+  - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`、`docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

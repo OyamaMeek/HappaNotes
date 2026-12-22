@@ -396,6 +396,6 @@
   - Notion 的 Note → Html
   - `memory/plan.md`、`memory/verify.md`、`memory/progress.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`2cba585 docs(html): record December 22 Notion notes`
 
 ---

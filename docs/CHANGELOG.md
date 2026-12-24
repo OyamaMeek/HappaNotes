@@ -409,11 +409,12 @@
   - 重建 main 的相关提交，更新保留记录中的提交编号，整理本地检查点和缓存。
   - 逐次比对保留的课程文件、作者、时间与提交说明。核对 28 个未跟踪文件、未提交记录、其他分支及 stash，Git 完整性与空白检查通过。
   - 已核对远端 main 与本地一致。托管平台仍可通过旧提交编号访问部分历史快照。
+  - 清理旧引用日志后，核对 378 个目标对象均已移除，50 个无关失效对象全部保留。再次运行 Git 完整性检查通过。
 
 - **涉及文件**
   - `docs/CHANGELOG.md`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`d160078 chore: record repository history cleanup`
 
 ---

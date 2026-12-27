@@ -457,3 +457,23 @@
 - **Git 提交**：`c136da5 docs(math): complete linear algebra examples, redesign PDF UI, and add 4:3 iPad edition`
 
 ---
+
+## [2026-12-27 23:19] 改用 HTML + CSS + KaTeX 重做线性代数 A4 与 4:3 iPad 版 PDF
+
+- **需求/问题描述**：
+  > 弃用存在矢量穿页与视觉杂乱问题的 Typst 专著模板，重新设计并输出清爽现代的线性代数 A4 与 4:3 iPad 阅读版 PDF。
+
+- **实际实现的功能与改动**：
+  - [排版管线重构]：改用 `unified + remark-math + KaTeX 0.19.4 + puppeteer-core（Chrome Headless）` 渲染两版 PDF，并通过 PyMuPDF 修正 Chrome 康熙部首 ToUnicode 映射（A4 修正 180 处、iPad 修正 181 处，残留 0 处）和重写 23 项书签。
+  - [视觉与版面设计]：统一采用 `Avenir Next + PingFang SC` 与 KaTeX 数学字体，搭配低饱和五色章节体系（`#385898` / `#1b786c` / `#a56219` / `#7c3b6e` / `#2b6f52`）；封面增加 100 分 5 题型比例色条与彩色圆点索引；行间公式使用柔和圆角底卡，选项使用圆形编号网格，自测页配独立作答槽与五栏计分卡片；表格内链接改为细下划线深色文字。
+  - [双端版式]：A4 版输出 23 页（每节独立成页，595.0 × 841.9 pt，54 处内部链接）；4:3 iPad 版输出 33 页（768 × 576 pt），配备双栏封面、第 2–33 页右侧 8 个彩色可点击章节标签（256 处标签链接）及自测—解析一对一跳转胶囊（总计 319 处链接）。
+  - [测试/验证]：核查 A4 与 iPad 共 10 张关键页渲染预览确认无穿插与跨页孤行；运行双 PDF 程序化校验（页数、尺寸、书签、链接、0 处康熙部首、中文关键词检索命中）及来源、SymPy（65 处矩阵与方程组）、KaTeX/Pandoc（707 处公式）全套脚本全部通过。
+
+- **涉及文件**：
+  - `Math/LinearAlgebra/期末复习.pdf`
+  - `Math/LinearAlgebra/期末复习-iPad.pdf`
+  - `memory/agents.md`、`memory/gotchas.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

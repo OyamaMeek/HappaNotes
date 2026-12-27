@@ -418,3 +418,21 @@
 - **Git 提交**：`d160078 chore: record repository history cleanup`
 
 ---
+
+## [2026-12-27 22:39] 线性代数期末复习资料
+
+- **需求/问题描述**
+  > 根据线性代数录音和课件整理复习资料。
+
+- **实际实现的功能与改动**
+  - 对照 12 月 27 日录音和 89 张照片，整理五章内容、考前速查、18 道例题和 3 道证明。标注回听位置、课件页码与照片编号，说明第 53 页原题在实数范围内的结论。
+  - 按课堂公布的题型和分值编写 22 道自测题及逐题解析，提供 Markdown 和带目录、速查及题解跳转的 23 页 PDF。
+  - 核对 566 段连续转写、照片编号及 87 处时间标注。复算例题和自测，检查题号、分值、650 处公式和 54 个 Markdown 链接。逐页检查 PDF 渲染和中文正文，核对 23 个书签与 146 个内部跳转。
+
+- **涉及文件**
+  - `Math/LinearAlgebra/期末复习.md`、`Math/LinearAlgebra/期末复习.pdf`
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

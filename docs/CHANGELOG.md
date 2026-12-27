@@ -474,6 +474,6 @@
   - `Math/LinearAlgebra/期末复习-iPad.pdf`
   - `memory/agents.md`、`memory/gotchas.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`be2d591 docs(math): rebuild linear algebra A4 and 4:3 iPad PDFs with HTML/CSS and KaTeX`
 
 ---

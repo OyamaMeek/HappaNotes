@@ -454,6 +454,6 @@
   - `Math/LinearAlgebra/期末复习-iPad.pdf`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`c136da5 docs(math): complete linear algebra examples, redesign PDF UI, and add 4:3 iPad edition`
 
 ---

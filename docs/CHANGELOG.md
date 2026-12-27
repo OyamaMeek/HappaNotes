@@ -433,6 +433,6 @@
   - `Math/LinearAlgebra/期末复习.md`、`Math/LinearAlgebra/期末复习.pdf`
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`328d179 docs(math): add linear algebra final review and practice exam`
 
 ---

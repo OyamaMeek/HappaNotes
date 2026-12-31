@@ -255,7 +255,7 @@
   - `memory/progress.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：未提交
+- **Git 提交**：`76f41b6 docs: record Notion sync of the HTML final review checklist`
 
 ---
 
@@ -512,6 +512,6 @@
   - `Math/Calculus/积分技巧题-iPad.pdf`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`cf8c7ce docs(math): add 4:3 iPad PDF of 45 integration technique problems`
 
 ---
